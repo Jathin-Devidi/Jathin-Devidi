@@ -5,7 +5,6 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from collections import defaultdict
 
-# ================= CONFIGURATION =================
 USERNAME = os.environ.get("GH_USERNAME", "Jathin-Devidi")
 TOKEN = os.environ.get("GH_TOKEN")
 
@@ -13,7 +12,6 @@ ROLE_TAG = "AI & SYSTEMS ENGINEER"
 DISPLAY_NAME = "Jathin Devidi"
 SUBTITLE = "Multi-agent pipelines, RAG & systems in Python, Mojo & C++"
 LOCATION_LINE = "HYDERABAD, INDIA · CS SOPHOMORE @ BITS PILANI · NIAT"
-# =================================================
 
 GRAPHQL_URL = "https://api.github.com/graphql"
 
@@ -21,10 +19,6 @@ QUERY = """
 query($login: String!, $from: DateTime!, $to: DateTime!) {
   user(login: $login) {
     contributionsCollection(from: $from, to: $to) {
-      totalCommitContributions
-      totalIssueContributions
-      totalPullRequestContributions
-      totalPullRequestReviewContributions
       contributionCalendar {
         totalContributions
         weeks {
@@ -150,15 +144,11 @@ def generate_header_svg(days, total_contribs, merged_pr_count, org_count, streak
     .serif {{ font-family: Georgia, "Times New Roman", serif; }}
   </style>
 
-  <!-- Background Card -->
   <rect width="840" height="220" rx="8" fill="#16141a" stroke="#2a2631" stroke-width="1"/>
-
-  <!-- Left Heatmap Box -->
   <rect x="12" y="12" width="256" height="196" rx="4" fill="#121015"/>
   {grid_svg}
   <text x="20" y="196" fill="#7d7687" font-size="7.5" letter-spacing="1.2" class="mono">365 DAYS OF CONTRIBUTIONS</text>
 
-  <!-- Center Vinyl Record -->
   <g class="vinyl-spin">
     <circle cx="360" cy="110" r="88" fill="#0d0c0f" stroke="#28252e" stroke-width="1.5"/>
     <circle cx="360" cy="110" r="76" fill="none" stroke="#1d1b22" stroke-width="0.8"/>
@@ -170,18 +160,15 @@ def generate_header_svg(days, total_contribs, merged_pr_count, org_count, streak
     <text x="360" y="123" text-anchor="middle" fill="#16141a" font-size="6.5" font-weight="bold" class="mono">SIDE A</text>
   </g>
 
-  <!-- Divider Mask -->
   <rect x="445" y="1" width="394" height="218" rx="7" fill="#16141a"/>
   <line x1="445" y1="12" x2="445" y2="208" stroke="#26222c" stroke-width="1"/>
 
-  <!-- Right Typography & Metrics -->
   <text x="472" y="42" fill="#e58e4c" font-size="9" font-weight="600" letter-spacing="1.6" class="mono">{html.escape(ROLE_TAG)}</text>
   <text x="472" y="70" fill="#f4f2f7" font-size="25" font-weight="700" class="sans">{html.escape(DISPLAY_NAME)}</text>
   <text x="472" y="92" fill="#c7c2cf" font-size="13" font-style="italic" class="serif">{html.escape(SUBTITLE)}</text>
   <text x="472" y="114" fill="#7d7687" font-size="8.5" letter-spacing="1" class="mono">{html.escape(LOCATION_LINE)}</text>
   <text x="472" y="127" fill="#5e5866" font-size="7.5" letter-spacing="0.8" class="mono">LEFT: ONE SQUARE PER DAY OF CONTRIBUTIONS</text>
 
-  <!-- 4 Stat Columns -->
   <text x="472" y="168" fill="#f4f2f7" font-size="20" font-weight="700" class="sans">{merged_pr_count}</text>
   <text x="472" y="182" fill="#7d7687" font-size="7.5" letter-spacing="1" class="mono">MERGED PRS</text>
 
@@ -294,7 +281,6 @@ def main():
     streak = calculate_streak(all_days)
     one_year_ago = datetime.now(timezone.utc) - timedelta(days=365)
 
-    # Filter to external PRs merged in the last 365 days
     all_prs = user_data["pullRequests"]["nodes"]
     external_prs = [
         pr for pr in all_prs
