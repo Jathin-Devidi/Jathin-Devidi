@@ -27,8 +27,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
           GH_USERNAME: ${{ github.repository_owner }}
-        run: python scripts/generate_cards.py
-
+        run: python .github/scripts/generate_cards.py
       - name: Commit and push updated SVGs
         run: |
           git config user.name "github-actions[bot]"
